@@ -67,7 +67,18 @@ body {
     color: var(--text-dark);
     line-height: 1.7;
     overflow-x: hidden;
+    overflow-x: clip;               /* clip, not a scroll box: mobile browsers can't pan sideways */
     -webkit-font-smoothing: antialiased;
+}
+
+/* Slide-in reveals, tilted polaroids and parallax must never widen the page on phones */
+main,
+.section,
+.hero,
+.footer {
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 h1, h2, h3, h4 {

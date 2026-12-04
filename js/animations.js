@@ -423,16 +423,15 @@
               .from('.hero-actions .btn', { scale: 0.8, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(2)', clearProps: 'transform' }, 1.4)
               .from('.scroll-down', { opacity: 0, y: -10, duration: 0.6 }, 1.7);
 
-            // Parallax (desktop only): on phones, scroll-linked transforms lag behind native touch
-            // scrolling and make the photo jitter or leave gaps, so the hero just scrolls naturally there.
-            if (HAS_ST && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+            // Parallax: image at 0.5× scroll speed, glass card slightly slower
+            if (HAS_ST) {
                 const hero = $('#home');
                 gsap.to('#heroMedia', {
                     y: () => hero.offsetHeight * 0.5, ease: 'none',
                     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
                 });
                 gsap.to('.hero__inner', {
-                    y: () => hero.offsetHeight * 0.2, ease: 'none',
+                    y: () => hero.offsetHeight * (window.innerWidth < 1024 ? 0.08 : 0.2), ease: 'none',
                     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
                 });
             }
