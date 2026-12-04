@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shine & Sila | We're Getting Married</title>
+    <meta name="description" content="Shine & Sila are getting married! Join us on 23 December 2026 (Bride's Function, Palakkad) and 26 December 2026 (Groom's Function, Poovathussery). Dates, venues and directions.">
+    <meta name="theme-color" content="#5C6B5A">
+
+    <!-- Social preview (WhatsApp / Facebook / Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shine & Sila | We're Getting Married">
+    <meta property="og:description" content="Two hearts, one journey, one beautiful forever. 23 & 26 December 2026. You're invited!">
+    <meta property="og:image" content="assets/images/hero-bg.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1536">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shine & Sila | We're Getting Married">
+    <meta name="twitter:description" content="Two hearts, one journey, one beautiful forever. 23 & 26 December 2026.">
+    <meta name="twitter:image" content="assets/images/hero-bg.jpg">
+
+    <!-- Favicon: inline SVG "S&S" monogram -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%235C6B5A'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23C5A059' stroke-width='1.5'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='21' font-style='italic' fill='%23F5F0E9' text-anchor='middle'%3ES%26amp;S%3C/text%3E%3C/svg%3E">
+
+    <!-- Swap no-js -> js as early as possible so the intro only shows when JS runs -->
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preload" as="image" href="assets/images/hero-bg.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================================================
+     0. OPENING INTRO – preloader + envelope
+     ====================================================== -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation">
+    <!-- Preloader: monogram drawn in gold -->
+    <div class="preloader" id="preloader">
+        <svg class="monogram" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="monogram__ring" cx="80" cy="80" r="72"/>
+            <circle class="monogram__ring monogram__ring--inner" cx="80" cy="80" r="64"/>
+            <text class="monogram__text" x="80" y="96" text-anchor="middle">S&amp;S</text>
+        </svg>
+        <div class="preloader__bar"><span id="preloaderFill"></span></div>
+        <p class="preloader__label">Preparing your invitation</p>
+    </div>
+
+    <!-- Envelope stage -->
+    <div class="intro__stage" id="introStage">
+        <div class="envelope-wrap" id="envelopeWrap">
+            <div class="envelope" id="envelope">
+                <div class="envelope__back"></div>
+
+                <!-- Invitation card that slides out -->
+                <div class="invite-card" id="inviteCard">
+                    <span class="invite-card__corner invite-card__corner--tl"></span>
+                    <span class="invite-card__corner invite-card__corner--br"></span>
+                    <img class="invite-card__photo" src="assets/images/hero-bg.jpg" alt="Shine and Sila" width="1024" height="1536">
+                    <div class="invite-card__text">
+                        <p class="invite-card__pre js-split">Together with their families</p>
+                        <p class="invite-card__names js-split">Shine &amp; Sila</p>
+                        <span class="invite-card__rule"></span>
+                        <p class="invite-card__dates js-split">23 &amp; 26 December 2026</p>
+                        <p class="invite-card__venues js-split">Palakkad · Poovathussery</p>
+                    </div>
+                </div>
+
+                <div class="envelope__pocket">
+                    <div class="envelope__front-text">
+                        <p class="envelope__names">Shine &amp; Sila</p>
+                        <p class="envelope__dates">23 &amp; 26 December 2026</p>
+                    </div>
+                </div>
+
+                <div class="envelope__flap" id="envelopeFlap">
+                    <div class="envelope__flap-face">
+                        <p class="envelope__invited">You're invited</p>
+                    </div>
+                </div>
+
+                <button class="seal" id="seal" type="button" aria-label="Open the invitation and play music">
+                    <span class="seal__half seal__half--l"></span>
+                    <span class="seal__half seal__half--r"></span>
+                    <span class="seal__mono">S&amp;S</span>
+                </button>
+            </div>
+        </div>
+
+        <p class="tap-hint" id="tapHint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap the seal to open</p>
+    </div>
+</div>
+
+<!-- Global particle canvas (confetti, petals, hearts) -->
+<canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Custom cursor (desktop only, enabled by JS) -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ======================================================
+     2. HERO
+     ====================================================== -->
+<section class="hero" id="home">
+    <div class="hero__backdrop" aria-hidden="true"></div>
+
+    <div class="hero__media" id="heroMedia">
+        <img class="hero__img" id="heroImg" src="assets/images/hero-bg.jpg" alt="Illustration of Shine and Sila standing together under a floral arch" width="1024" height="1536" fetchpriority="high">
+    </div>
+
+    <canvas class="petals-canvas" id="petalsCanvas" aria-hidden="true"></canvas>
+
+    <div class="hero__inner">
+        <div class="hero-content" id="heroContent">
+            <p class="hero-subtitle" id="heroSubtitle">We're Getting Married!</p>
+
+            <h1 class="hero-title" aria-label="Shine and Sila">
+                <span class="mask"><span class="mask__inner">Shine</span></span>
+                <svg class="hero-amp" viewBox="0 0 80 90" aria-hidden="true">
+                    <text x="40" y="70" text-anchor="middle">&amp;</text>
+                </svg>
+                <span class="mask"><span class="mask__inner">Sila</span></span>
+            </h1>
+
+            <p class="hero-tagline">Two hearts, one journey, one beautiful forever</p>
+
+            <div class="hero-dates">
+                <div class="date-box">
+                    <div class="date-box__day">23 Dec 2026</div>
+                    <div class="date-box__label">Bride's Function</div>
+                    <div class="date-box__place"><i class="fas fa-location-dot" aria-hidden="true"></i> Kottayil Convention Centre, Palakkad</div>
+                </div>
+                <span class="hero-dates__sep" aria-hidden="true"></span>
+                <div class="date-box">
+                    <div class="date-box__day">26 Dec 2026</div>
+                    <div class="date-box__label">Groom's Function</div>
+                    <div class="date-box__place"><i class="fas fa-location-dot" aria-hidden="true"></i> St Joseph Church Parish Hall, Poovathussery</div>
+                </div>
+            </div>
+
+            <!-- Main split-flap countdown -->
+            <div class="countdown" id="heroCountdown" role="timer" aria-label="Countdown to the Bride's Function">
+                <div class="countdown__unit"><div class="flip" data-u="d"></div><span class="countdown__label">Days</span></div>
+                <div class="countdown__unit"><div class="flip" data-u="h"></div><span class="countdown__label">Hours</span></div>
+                <div class="countdown__unit"><div class="flip" data-u="m"></div><span class="countdown__label">Minutes</span></div>
+                <div class="countdown__unit"><div class="flip" data-u="s"></div><span class="countdown__label">Seconds</span></div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#events" class="btn btn-primary"><i class="fas fa-map-location-dot" aria-hidden="true"></i> Dates &amp; Venues</a>
+            </div>
+        </div>
+    </div>
+
+    <a href="#couple" class="scroll-down" aria-label="Scroll down">
+        <span class="scroll-down__mouse"><span class="scroll-down__dot"></span></span>
+        <span class="scroll-down__text">Scroll</span>
+    </a>
+</section>
+
+<!-- ======================================================
+     3. COUPLE
+     ====================================================== -->
+<section class="section" id="couple">
+    <div class="container">
+        <header class="section-header">
+            <span class="ornament" aria-hidden="true"><svg viewBox="0 0 120 20"><path d="M2 10 H48 M72 10 H118"/><path d="M60 3 C54 3 52 10 60 17 C68 10 66 3 60 3 Z"/></svg></span>
+            <h2>The Happy Couple</h2>
+            <div class="divider"></div>
+            <p>Two souls destined to write their forever story together</p>
+        </header>
+
+        <div class="couple-grid">
+            <!-- Groom -->
+            <article class="profile-card" data-side="left">
+                <div class="portrait">
+                    <img src="assets/images/groom-shine.jpg" alt="Shine, the groom" class="portrait__img" width="500" height="500" loading="lazy">
+                    <svg class="portrait__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
+                </div>
+                <h3>Shine</h3>
+                <p class="profile-role">The Groom</p>
+                <div class="quote-wrap">
+                    <p class="profile-quote is-clamped" id="quoteShine">"Some of the best things in life come unexpectedly, and you are one of them. What began as an ordinary connection slowly became something so special and precious to me. Through all the twists and turns, you became my happiness, my strength and my home. ❤️ From an unexpected beginning to a beautiful forever, here's to choosing each other every day, growing together and creating countless memories filled with love and laughter! 🥂❤️"</p>
+                    <button class="read-more" type="button" aria-controls="quoteShine" aria-expanded="false">Read more</button>
+                </div>
+                <a href="https://www.instagram.com/shineantonykizhakkinedath" target="_blank" rel="noopener" class="btn btn-instagram"><i class="fab fa-instagram" aria-hidden="true"></i> Follow Shine</a>
+            </article>
+
+            <!-- Center ornament -->
+            <div class="couple-heart" id="coupleHeart" aria-hidden="true">
+                <span class="couple-heart__line"></span>
+                <span class="couple-heart__icon"><i class="fas fa-heart"></i></span>
+                <span class="couple-heart__line"></span>
+            </div>
+
+            <!-- Bride -->
+            <article class="profile-card" data-side="right">
+                <div class="portrait">
+                    <img src="assets/images/bride-sila.jpg" alt="Sila, the bride" class="portrait__img" width="500" height="500" loading="lazy">
+                    <svg class="portrait__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
+                </div>
+                <h3>Sila</h3>
+                <p class="profile-role">The Bride</p>
+                <div class="quote-wrap">
+                    <p class="profile-quote is-clamped" id="quoteSila">"From strangers to friends, from endless tea times to food dates, spontaneous trips to silly fights… who knew I'd find my favourite human and permanent partner in crime in you! ❤️ Here's to a lifetime of stealing bites, sharing stories and annoying each other! 🥂"</p>
+                    <button class="read-more" type="button" aria-controls="quoteSila" aria-expanded="false">Read more</button>
+                </div>
+                <a href="https://www.instagram.com/silachandran" target="_blank" rel="noopener" class="btn btn-instagram"><i class="fab fa-instagram" aria-hidden="true"></i> Follow Sila</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================
+     4. EVENTS
+     ====================================================== -->
+<section class="section section--tint" id="events">
+    <div class="wave-divider" aria-hidden="true"></div>
+
+    <div class="container">
+        <header class="section-header">
+            <span class="ornament" aria-hidden="true"><svg viewBox="0 0 120 20"><path d="M2 10 H48 M72 10 H118"/><path d="M60 3 C54 3 52 10 60 17 C68 10 66 3 60 3 Z"/></svg></span>
+            <h2>Wedding Celebrations</h2>
+            <div class="divider"></div>
+            <p>Join us for two beautiful days of love, laughter &amp; blessings</p>
+        </header>
+
+        <div class="events-grid">
+            <!-- Event 01 -->
+            <article class="event-card" data-event="bride">
+                <div class="event-header">
+                    <p class="event-type">Event 01</p>
+                    <h3>Bride's Function</h3>
+                    <div class="event-date">
+                        <span class="event-date__day">23</span>
+                        <span class="event-date__meta"><b>Wednesday</b>December 2026</span>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <div class="event-detail">
+                        <i class="far fa-clock" aria-hidden="true"></i>
+                        <div><strong>Time</strong><span>11:00 AM to 11:30 AM</span></div>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div><strong>Venue</strong><span>Kottayil Convention Centre<br class="d-br"> Edathara, Parali, Palakkad,<br class="d-br"> Kerala 678611, India</span></div>
+                    </div>
+
+                    <div class="event-actions">
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Kottayil+Convention+Centre+Edathara+Parali+Palakkad" target="_blank" rel="noopener" class="btn btn-gold btn-wide"><i class="fas fa-directions" aria-hidden="true"></i> Get Directions</a>
+                        <a href="https://webinvites.shop/i/sila-and-shine-3" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Full Invite</a>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shine+%26+Sila+Wedding+-+Bride%27s+Function&amp;dates=20261223T053000Z/20261223T060000Z&amp;details=Kottayil+Convention+Centre,+Edathara,+Parali,+Palakkad,+Kerala+678611&amp;location=Kottayil+Convention+Centre,+Edathara,+Parali,+Palakkad" target="_blank" rel="noopener" class="btn btn-outline"><i class="far fa-calendar-plus" aria-hidden="true"></i> Add to Calendar</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Event 02 -->
+            <article class="event-card" data-event="groom">
+                <div class="event-header">
+                    <p class="event-type">Event 02</p>
+                    <h3>Groom's Function</h3>
+                    <div class="event-date">
+                        <span class="event-date__day">26</span>
+                        <span class="event-date__meta"><b>Saturday</b>December 2026</span>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <div class="event-detail">
+                        <i class="far fa-clock" aria-hidden="true"></i>
+                        <div><strong>Time</strong><span>6:00 PM onwards</span></div>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div><strong>Venue</strong><span>Parish Hall,<br class="d-br"> St Joseph Syro-Malabar Church,<br class="d-br"> Poovathussery</span></div>
+                    </div>
+
+                    <div class="event-actions">
+                        <a href="https://maps.app.goo.gl/86JD67agbe53L8Do7" target="_blank" rel="noopener" class="btn btn-gold btn-wide"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Open in Google Maps</a>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shine+%26+Sila+Wedding+-+Groom%27s+Function&amp;dates=20261226T123000Z/20261226T180000Z&amp;details=Parish+Hall,+St+Joseph+Syro-Malabar+Church,+Poovathussery&amp;location=Poovathussery" target="_blank" rel="noopener" class="btn btn-outline btn-wide"><i class="far fa-calendar-plus" aria-hidden="true"></i> Add to Calendar</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================
+     6. GALLERY
+     ====================================================== -->
+<section class="section" id="gallery">
+    <div class="container container--wide">
+        <header class="section-header">
+            <span class="ornament" aria-hidden="true"><svg viewBox="0 0 120 20"><path d="M2 10 H48 M72 10 H118"/><path d="M60 3 C54 3 52 10 60 17 C68 10 66 3 60 3 Z"/></svg></span>
+            <h2>Our Moments</h2>
+            <div class="divider"></div>
+            <p>A glimpse into our journey of love</p>
+        </header>
+
+        <!-- Scrapbook gallery: taped photos, each at a slightly different angle -->
+        <div class="gallery" id="gallery-grid">
+            <button type="button" class="gallery-item" style="--w:250px; --wm:46vw; --rot:-5deg; --lift:0px" data-index="0" aria-label="Open photo 1 of 4">
+                <img src="assets/images/gallery-1.jpg" alt="Shine and Sila, moment 1" width="1086" height="1448" loading="lazy">
+            </button>
+            <button type="button" class="gallery-item" style="--w:250px; --wm:46vw; --rot:3.5deg; --lift:28px" data-index="1" aria-label="Open photo 2 of 4">
+                <img src="assets/images/gallery-2.jpg" alt="Shine and Sila, moment 2" width="963" height="1280" loading="lazy">
+            </button>
+            <button type="button" class="gallery-item" style="--w:360px; --wm:60vw; --rot:-2.5deg; --lift:-6px" data-index="2" aria-label="Open photo 3 of 4">
+                <img src="assets/images/gallery-3.jpg" alt="Shine and Sila, moment 3" width="1100" height="825" loading="lazy">
+            </button>
+            <button type="button" class="gallery-item" style="--w:215px; --wm:36vw; --rot:5deg; --lift:24px" data-index="3" aria-label="Open photo 4 of 4">
+                <img src="assets/images/gallery-4.jpg" alt="Shine and Sila, moment 4" width="900" height="1600" loading="lazy">
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close photo viewer"><i class="fas fa-xmark"></i></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <figure class="lightbox__figure">
+        <img id="lbImg" src="" alt="">
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+    <p class="lightbox__counter" id="lbCounter">1 / 4</p>
+</div>
+
+<!-- ======================================================
+     7. SHARE
+     ====================================================== -->
+<section class="section section--tint" id="share">
+    <div class="wave-divider" aria-hidden="true"></div>
+
+    <div class="container container--narrow">
+        <div class="share">
+            <h3>Share the Joy</h3>
+            <p>Invite your family and friends to celebrate with us</p>
+            <div class="share-buttons">
+                <button type="button" class="btn share-btn btn-whatsapp" id="shareWhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                <button type="button" class="btn share-btn btn-primary" id="shareCopy">
+                    <span class="copy-icon" aria-hidden="true"><i class="fas fa-link"></i><i class="fas fa-check"></i></span>
+                    <span id="copyText">Copy Link</span>
+                    <span class="tooltip" role="status">Link Copied!</span>
+                </button>
+                <button type="button" class="btn share-btn btn-instagram" id="shareInstagram"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</button>
+                <button type="button" class="btn share-btn btn-outline" id="shareNative" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i> More…</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ======================================================
+     8. FOOTER
+     ====================================================== -->
+<footer class="footer">
+    <svg class="footer__vine" viewBox="0 0 600 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="vine-stem" d="M10 20 C80 4 140 36 210 20 S340 4 410 20 S520 36 590 20"/>
+        <path class="vine-leaf" d="M70 14 q10 -14 22 -6 q-10 10 -22 6z"/>
+        <path class="vine-leaf" d="M150 28 q10 14 22 6 q-10 -10 -22 -6z"/>
+        <path class="vine-leaf" d="M250 12 q10 -14 22 -6 q-10 10 -22 6z"/>
+        <path class="vine-leaf" d="M330 28 q10 14 22 6 q-10 -10 -22 -6z"/>
+        <path class="vine-leaf" d="M430 12 q10 -14 22 -6 q-10 10 -22 6z"/>
+        <path class="vine-leaf" d="M510 28 q10 14 22 6 q-10 -10 -22 -6z"/>
+    </svg>
+
+    <svg class="footer__names" viewBox="0 0 420 110" role="img" aria-label="Shine and Sila">
+        <text x="210" y="78" text-anchor="middle">Shine &amp; Sila</text>
+    </svg>
+    <p class="footer__date">23 &amp; 26 December 2026 <i class="fas fa-heart footer__heart" aria-hidden="true"></i></p>
+    <p class="footer__note">With love, we look forward to celebrating with you.</p>
+</footer>
+
+<!-- ======================================================
+     9. MUSIC PLAYER + BACK TO TOP
+     ====================================================== -->
+<audio id="bgMusic" src="assets/audio/wedding-song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+
+<div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+        <span class="music-btn__vinyl" aria-hidden="true"></span>
+        <i class="fas fa-play" aria-hidden="true"></i>
+    </button>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <div class="music-info"><strong id="musicTitle">Our Song</strong><span id="musicState">Paused</span></div>
+    <label class="volume"><span class="sr-only">Volume</span><input type="range" id="volume" min="0" max="1" step="0.05" value="0.5"></label>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="to-top__track" cx="24" cy="24" r="21"/><circle class="to-top__ring" id="toTopRing" cx="24" cy="24" r="21"/></svg>
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- Scripts: GSAP first, then site logic, then animations -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/animations.js"></script>
+</body>
+</html>
