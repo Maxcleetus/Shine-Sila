@@ -458,7 +458,7 @@
         const ctx = canvas.getContext('2d');
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const colors = ['#F2D4D7', '#EBC3C8', '#F7E4DC', '#E7B8BE', '#FBEFEA'];
-        const nPetals = LOW ? 6 : 18;
+        const nPetals = LOW ? 9 : 22;
         const nSparks = LOW ? 4 : 12;
         let w = 0, h = 0, raf = 0, running = false, visible = true;
 
@@ -541,9 +541,9 @@
 
         const ctx = canvas.getContext('2d');
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const N_FLY = LOW ? 4 : 7;
+        const N_FLY = LOW ? 7 : 12;
         const N_JAS = LOW ? 2 : 3;
-        const N_PET = LOW ? 6 : 10;
+        const N_PET = LOW ? 10 : 16;
         const petalColors = ['#F2B8C2', '#EBA9B6', '#F5C9D0', '#E89CAB', '#F7D6DB'];
         let w = 0, h = 0, raf = 0, running = false;
         let lastScroll = window.scrollY, push = 0, t = 0;
