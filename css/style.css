@@ -689,6 +689,8 @@ a { color: var(--sage); }
     object-fit: cover;
     object-position: 50% 18%;
     transform-origin: 50% 30%;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 .hero__media::after {
     content: '';
